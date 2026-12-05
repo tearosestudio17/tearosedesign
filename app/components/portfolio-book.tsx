@@ -248,26 +248,38 @@ export function PortfolioBook({ initialProject, embedded = false }: { initialPro
             </>
           )}
 
-          {!flip && current > 0 && (
-            <button
-              type="button"
-              className="absolute bottom-0 left-0 z-9 flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-br-[4px] bg-[linear-gradient(225deg,transparent_45%,#dfd1bc_46%,#fff5df_53%,#8c705835)] text-[#7d5c65] shadow-none transition-colors hover:bg-[#edd7cf] hover:text-[#9e1246] max-[760px]:h-[64px] max-[760px]:w-[64px] max-[760px]:rounded-br-[8px] max-[760px]:bg-[#edd7cf] max-[760px]:text-[#9e1246] max-[760px]:shadow-[1px_2px_6px_#0002] max-[760px]:active:bg-[#e3bdc4]"
-              aria-label="Turn to previous page"
-              onClick={() => turn(current - step)}
-            >
-              <ArrowLeft size={12} className="mr-[16px] mt-[15px] max-[760px]:size-[18px] max-[760px]:mr-[20px] max-[760px]:mt-[20px]" />
-            </button>
-          )}
-          {!flip && current < last && (
-            <button
-              type="button"
-              className="absolute right-0 bottom-0 z-9 flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-tl-[10px] bg-[linear-gradient(135deg,transparent_45%,#dfd1bc_46%,#fff5df_53%,#8c705835)] text-[#7d5c65] shadow-none transition-colors hover:bg-[#edd7cf] hover:text-[#9e1246] max-[760px]:h-[64px] max-[760px]:w-[64px] max-[760px]:rounded-tl-[14px] max-[760px]:bg-[#edd7cf] max-[760px]:text-[#9e1246] max-[760px]:shadow-[-1px_2px_6px_#0002] max-[760px]:active:bg-[#e3bdc4]"
-              aria-label="Turn to next page"
-              onClick={() => turn(current + step)}
-            >
-              <ArrowRight size={12} className="ml-[16px] mt-[15px] max-[760px]:size-[18px] max-[760px]:ml-[20px] max-[760px]:mt-[20px]" />
-            </button>
-          )}
+          <button
+            type="button"
+            disabled={!!flip || current === 0}
+            aria-label="Turn to previous page"
+            onClick={() => turn(current - step)}
+            className="group absolute bottom-0 left-0 z-9 h-[46px] w-[46px] cursor-pointer transition-transform duration-300 ease-out hover:scale-110 active:scale-95 disabled:pointer-events-none disabled:opacity-0 max-[760px]:h-[60px] max-[760px]:w-[60px]"
+          >
+            <span
+              aria-hidden
+              className="absolute inset-0 [clip-path:polygon(0_0,100%_100%,0_100%)] bg-[linear-gradient(225deg,#fdf3e4_0%,#f4ecde_35%,#e2cdb0_70%,#c9ac85_100%)] [filter:drop-shadow(-2px_3px_4px_rgba(0,0,0,0.45))] transition-all duration-300 group-hover:bg-[linear-gradient(225deg,#fff8ef_0%,#f9e3ea_40%,#f1b9cb_75%,#df8aab_100%)] group-hover:[filter:drop-shadow(-1px_2px_7px_rgba(223,138,171,0.55))]"
+            />
+            <ArrowLeft
+              size={13}
+              className="absolute bottom-[7px] left-[7px] text-[#7a4a3a] transition-all duration-300 group-hover:-translate-x-[1px] group-hover:text-[#8f2546] max-[760px]:size-[16px] max-[760px]:bottom-[9px] max-[760px]:left-[9px]"
+            />
+          </button>
+          <button
+            type="button"
+            disabled={!!flip || current >= last}
+            aria-label="Turn to next page"
+            onClick={() => turn(current + step)}
+            className="group absolute right-0 bottom-0 z-9 h-[46px] w-[46px] cursor-pointer transition-transform duration-300 ease-out hover:scale-110 active:scale-95 disabled:pointer-events-none disabled:opacity-0 max-[760px]:h-[60px] max-[760px]:w-[60px]"
+          >
+            <span
+              aria-hidden
+              className="absolute inset-0 [clip-path:polygon(100%_0,100%_100%,0_100%)] bg-[linear-gradient(135deg,#fdf3e4_0%,#f4ecde_35%,#e2cdb0_70%,#c9ac85_100%)] [filter:drop-shadow(2px_3px_4px_rgba(0,0,0,0.45))] transition-all duration-300 group-hover:bg-[linear-gradient(135deg,#fff8ef_0%,#f9e3ea_40%,#f1b9cb_75%,#df8aab_100%)] group-hover:[filter:drop-shadow(1px_2px_7px_rgba(223,138,171,0.55))]"
+            />
+            <ArrowRight
+              size={13}
+              className="absolute right-[7px] bottom-[7px] text-[#7a4a3a] transition-all duration-300 group-hover:translate-x-[1px] group-hover:text-[#8f2546] max-[760px]:size-[16px] max-[760px]:right-[9px] max-[760px]:bottom-[9px]"
+            />
+          </button>
         </motion.div>
 
         <div className="relative mt-[22px] flex items-center justify-between gap-5 sm:mt-[25px]">
@@ -324,14 +336,15 @@ function Paper({ page, onJump }: { page: (typeof pages)[number]; onJump: (page: 
 
   if (heroImage) {
     return (
-      <div className="relative flex h-full w-full flex-col overflow-hidden" style={projectVars(project)}>
+      <div className="relative isolate flex h-full w-full flex-col overflow-hidden" style={projectVars(project)}>
         <Image
           src={heroImage.src}
           alt={`${project.name} — case study photography`}
           fill
           sizes="(max-width: 760px) 100vw, 50vw"
-          className="object-cover"
+          className="object-cover [-webkit-user-drag:none] [-khtml-user-drag:none]"
           priority={false}
+          draggable={false}
         />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#120910b3_0%,#12091026_22%,#12091026_72%,#120910bf_100%)]" />
         <div aria-hidden className="pointer-events-none absolute inset-0 z-5 bg-[url('/paper-grain.png')] opacity-[0.08] mix-blend-overlay" />
@@ -364,7 +377,7 @@ function Paper({ page, onJump }: { page: (typeof pages)[number]; onJump: (page: 
         {spread.kind === "thanks" && (left ? <ThanksContent /> : <ClosingContent onJump={onJump} />)}
       </div>
 
-      <div className={`flex shrink-0 items-center justify-between gap-[15px] pt-3 text-[6px] max-[760px]:pr-[42px] max-[760px]:pl-[42px] sm:text-[7px] ${resultPage ? "border-t border-[#fae9db44]" : artPage ? "border-t border-current" : "border-t border-[#301b2633]"}`}>
+      <div className={`flex shrink-0 items-center justify-between gap-[15px] pt-3 text-[6px] pr-[32px] pl-[32px] max-[760px]:pr-[46px] max-[760px]:pl-[46px] sm:text-[7px] ${resultPage ? "border-t border-[#fae9db44]" : artPage ? "border-t border-current" : "border-t border-[#301b2633]"}`}>
         <span>{left ? "Tea Rose / Studio journal" : spread.kind === "thanks" ? "With gratitude." : "Ideas, freshly brewed."}</span>
         <span className="text-[9px] sm:text-[10px]">{pad(number)}</span>
       </div>
@@ -444,7 +457,7 @@ function VisualContent({ project }: { project: Project }) {
 
       <div className="relative mt-[28px] flex min-h-0 flex-1 items-center justify-center pt-1 sm:mt-[34px]">
         {project.logo ? (
-          <div className="flex h-full w-full items-center justify-center rounded-md" style={{ background: project.color }}><Image src={project.logo} alt={`${project.name} identity`} width={320} height={200} className="h-auto w-3/5 object-contain" /></div>
+          <div className="flex h-full w-full items-center justify-center rounded-md" style={{ background: project.color }}><Image src={project.logo} alt={`${project.name} identity`} width={320} height={200} className="h-auto w-3/5 object-contain [-webkit-user-drag:none] [-khtml-user-drag:none]" draggable={false} /></div>
         ) : (
           <div className="flex h-full w-full items-center justify-center rounded-md p-8 text-center font-sans text-[clamp(30px,5vw,60px)] leading-[0.95] font-extrabold tracking-[-0.08em]" style={{ background: project.color }}>{project.name}</div>
         )}
@@ -478,9 +491,10 @@ function GalleryContent({ project, images, start }: { project: Project; images: 
             height={image.height}
             alt={`${project.name} — case study photography`}
             sizes="(max-width: 760px) 80vw, 36vw"
-            className={`block h-auto w-auto max-w-[76vw] rounded-[1px] object-contain sm:max-w-[360px] ${
+            className={`block h-auto w-auto max-w-[76vw] rounded-[1px] object-contain [-webkit-user-drag:none] [-khtml-user-drag:none] sm:max-w-[360px] ${
               stacked ? "max-h-[min(32svh,260px)]" : "max-h-[min(60svh,440px)]"
             }`}
+            draggable={false}
           />
         </div>
       ))}
